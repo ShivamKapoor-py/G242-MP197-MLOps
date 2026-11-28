@@ -11,7 +11,7 @@
     "prediction_max": 4601.55809777477,
     "prediction_mean": 2074.2216945700425,
     "prediction_median": 2097.900852562679,
-    "output_file": "reports\\metrics\\holdout_predictions.csv",
+    "output_file": "predictions\\holdout_predictions.csv",
     "validation": {
         "expected_records": 250,
         "actual_records": 250,

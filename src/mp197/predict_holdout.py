@@ -17,7 +17,7 @@ from src.mp197.preprocessing import FEATURE_COLUMNS
 ROOT = Path(__file__).resolve().parents[2]
 
 INPUT_PATH = ROOT / "data" / "raw" / "holdout_features.csv"
-OUTPUT_PATH = ROOT / "reports" / "metrics" / "holdout_predictions.csv"
+OUTPUT_PATH = ROOT / "predictions" / "holdout_predictions.csv"
 REPORT_PATH = ROOT / "reports" / "metrics" / "holdout_prediction_report.json"
 
 # MLflow configuration
@@ -25,7 +25,7 @@ TRACKING_URI = "sqlite:///mlflow.db"
 MODEL_NAME = "MP197MetroCrowdRegressor"
 MODEL_URI = f"models:/{MODEL_NAME}@champion"
 
-TARGET = "predicted_entries_per_hour"
+TARGET = "prediction"
 EXPECTED_ROWS = 250
 
 
@@ -97,9 +97,8 @@ def predict_holdout():
 
     # 8. Prepare the final prediction file.
     output = pd.DataFrame({
-        "record_id": df["record_id"],
-        "date": df["date"],
-        TARGET: predictions
+       "record_id": df["record_id"],
+       TARGET: predictions
     })
 
     if len(output) != EXPECTED_ROWS:
